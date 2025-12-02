@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premium Portfolio Website Demo — Krishna K</title>
+  <meta name="description" content="Premium portfolio websites — modern, fast, high-quality UI. Demo by Krishna K" />
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Simple CSS (no external frameworks) -->
+  <style>
+    :root{
+      --bg:#061018;
+      --green:#0fb46a;
+      --accent:#ffd24d;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.85);
+      --card: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --maxwidth:1200px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(15,180,106,0.06), transparent 8%), #052026;
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxwidth);
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.02));
+      padding:32px;
+      border-radius:16px;
+      box-shadow: 0 6px 30px rgba(2,8,14,0.6);
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    /* Left column */
+    .left{
+      flex:1;
+      min-width:320px;
+    }
+    .kicker{
+      display:inline-block;
+      font-weight:800;
+      color:var(--accent);
+      letter-spacing:1px;
+      font-size:26px;
+      margin-bottom:8px;
+    }
+    h1{
+      font-size:68px;
+      line-height:0.95;
+      margin:0 0 18px 0;
+      color:var(--white);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:18px;
+      margin-bottom:22px;
+      max-width:520px;
+    }
+
+    .cta-row{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-top:8px;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--green), #06a76c);
+      color:#00110a;
+      padding:14px 20px;
+      border-radius:12px;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(15,180,106,0.18);
+      border:none;
+      cursor:pointer;
+      font-size:16px;
+    }
+    .btn-outline{
+      border:2px solid rgba(255,255,255,0.12);
+      background:transparent;
+      color:var(--white);
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    .features{
+      display:flex;
+      gap:12px;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+    .feature{
+      background:rgba(255,255,255,0.02);
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:600;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Right column — hero image */
+    .right{
+      width:520px;
+      max-width:44%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .card-portrait{
+      width:100%;
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+      background:var(--card);
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .portrait{
+      width:100%;
+      border-radius:10px;
+      display:block;
+      object-fit:cover;
+      max-height:480px;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width:980px){
+      .wrap{flex-direction:column;padding:18px}
+      .right{max-width:100%;width:100%}
+      .left{width:100%}
+      h1{font-size:44px}
+      .card-portrait{padding:14px}
+    }
+
+    /* Decorative corner badge for Fiverr thumbnail look */
+    .badge{
+      position:absolute;
+      top:18px;
+      left:18px;
+      background: rgba(0,0,0,0.45);
+      color:var(--white);
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:700;
+      font-size:13px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* small hero watch highlight (if watch present) */
+    .watch-highlight{
+      position:absolute;
+      right:34px;
+      bottom:26px;
+      background: linear-gradient(90deg, rgba(15,180,106,0.12), rgba(255,255,255,0.02));
+      border-radius:10px;
+      padding:6px 10px;
+      font-size:13px;
+      color:var(--muted);
+      display:none;
+    }
+    @media(min-width:981px){ .watch-highlight{display:block} }
+
+    /* footer tiny note */
+    .note{
+      margin-top:18px;
+      color:rgba(255,255,255,0.6);
+      font-size:13px;
+    }
+
+    /* focus outlines for accessibility */
+    .btn-primary:focus,
+    .btn-outline:focus { outline:3px solid rgba(15,180,106,0.14); outline-offset:2px; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="left">
+      <div class="kicker">PORTFOLIO</div>
+      <h1>Website Design &amp; Development</h1>
+      <div class="sub">I create modern, fast and high-quality portfolio websites with premium UI — responsive, SEO-ready and easy to manage.</div>
+
+      <div class="cta-row" aria-hidden="false">
+        <button class="btn-primary" id="demoOpen">Open Premium Demo</button>
+        <button class="btn-outline" id="contactMe">Contact Me</button>
+      </div>
+
+      <div class="features" aria-hidden="false">
+        <div class="feature">Fast & Lightweight</div>
+        <div class="feature">Responsive</div>
+        <div class="feature">SEO-Ready</div>
+        <div class="feature">CMS / WordPress</div>
+      </div>
+
+      <div class="note">Tip: Replace the portrait with your Fiverr thumbnail image. Recommended image size: <strong>1600×900 px</strong>.</div>
+
+    </div>
+
+    <div class="right" aria-hidden="false">
+      <div class="card-portrait" role="img" aria-label="Demo premium portfolio screenshot">
+        <div class="badge">Premium</div>
+        <!-- Replace the src with your own image filename (thumbnail/portrait). -->
+        <img class="portrait" id="portraitImg" src="https://placehold.co/900x600/0f5e3d/ffffff?text=Your+Thumbnail+Here" alt="Portfolio demo thumbnail - replace with your image">
+        <div class="watch-highlight">Premium Mockup ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal/demo open logic (simple) -->
+  <script>
+    // Open a new tab demo — replace with your real demo link after uploading to hosting
+    const demoBtn = document.getElementById('demoOpen');
+    const contactBtn = document.getElementById('contactMe');
+
+    // If you host a live demo, set DEMO_URL to that link. For now uses placeholder to show behaviour.
+    const DEMO_URL = "https://example.com/demo-portfolio"; // <-- replace with your live demo URL
+
+    demoBtn.addEventListener('click', () => {
+      // If DEMO_URL is not changed, show a helpful message and download
+      if(DEMO_URL.includes("example.com")){
+        alert("Demo link not set — upload files to hosting (GitHub Pages / Netlify) and replace DEMO_URL in the code with your live demo URL.");
+        return;
+      }
+      window.open(DEMO_URL, "_blank");
+    });
+
+    contactBtn.addEventListener('click', () => {
+      // opens Fiverr message in new tab (mailto fallback)
+      const fiverrInbox = "https://www.fiverr.com/messages/new?to_username=krishna_k"; // optional template — replace with your username or remove
+      window.open(fiverrInbox, "_blank");
+    });
+
+    // Helpful: auto-replace portrait with file dropped (local quick test)
+    const portrait = document.getElementById('portraitImg');
+    portrait.addEventListener('click', () => {
+      alert('To replace this image: upload your final thumbnail (1600x900 JPG/PNG) and change the src attribute in index.html to that filename.');
+    });
+  </script>
+</body>
+</html>
